@@ -27,7 +27,7 @@ def test_frontmatter_has_repository_contract():
     description = frontmatter["description"]
     assert description.endswith(".")
     assert len(description) <= 60
-    assert frontmatter["version"] == "0.4.3"
+    assert frontmatter["version"] == "0.4.4"
     assert frontmatter["author"].startswith("Daksh Agrawal")
     assert frontmatter["license"] == "MIT"
     assert frontmatter["platforms"] == ["linux", "macos", "windows"]
@@ -388,3 +388,19 @@ def test_wcag_22_target_resize_and_zoom_checks():
     assert "captions and images-of-text exceptions" in step9
     assert "Preserve user-initiated zoom" in step9
     assert "never add `user-scalable=no`" in step9
+
+
+def test_conditional_cross_tenant_authorization_checks():
+    _, _, body = read_skill()
+    step8 = " ".join(
+        body[body.index("8. **Harden every security boundary") : body.index("9. **Verify WCAG 2.1 AA")].split()
+    )
+    assert "Only when the application actually has tenant-scoped data or operations" in step8
+    assert "do not prescribe multi-tenancy for single-tenant apps" in step8
+    assert "never trust a client-supplied tenant ID as proof of membership" in step8
+    assert "at least two isolated test tenants" in step8
+    assert "direct resource identifiers and list responses" in step8
+    assert "explicitly permitted sharing or administrative paths work" in step8
+    assert "without requiring any specific database, row-level-security feature, or cloud provider" in step8
+    assert "do not claim certification or exhaustive coverage from a sample" in step8
+    assert "https://cheatsheetseries.owasp.org/cheatsheets/Multi_Tenant_Security_Cheat_Sheet.html" in step8

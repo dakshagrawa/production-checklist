@@ -8,6 +8,12 @@ not mean those files remain in this repository.
 
 ## Unreleased
 
+- Update `production-web-checklist` to 0.4.4 with conditional cross-tenant
+  authorization checks in Step 8 and Verification (two-tenant positive/negative
+  matrix for direct IDs and list responses, permitted sharing/admin exceptions,
+  recorded evidence and untested boundaries, linked OWASP Multi-Tenant Security
+  Cheat Sheet) without prescribing multi-tenancy or specific infrastructure.
+
 - Update `production-web-checklist` to 0.4.3 with WCAG 2.2 AA checks in Step 9:
   SC 2.5.8 target size (24x24 CSS-pixel minimum or criterion exception,
   distinct from the preferred 44x44 CSS-pixel target), SC 1.4.4 200% text resize
