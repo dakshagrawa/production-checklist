@@ -1,7 +1,7 @@
 ---
 name: production-web-checklist
 description: "Audit web design, SEO, accessibility, and security."
-version: 0.4.4
+version: 0.4.5
 author: Daksh Agrawal (@dakshagrawa)
 license: MIT
 platforms: [linux, macos, windows]
@@ -42,6 +42,11 @@ design transcripts, and the historical caption-only login-audit evidence.
 The recovered login checklist and its qualifications are recorded in
 `references/security-auth-checks.md`. Creator penalty figures remain unverified
 examples, and SEO outcomes must be verified rather than promised.
+
+Additional focused domain checklists (UI craft, mobile resilience, security
+hardening, backend/DevOps readiness, launch/handover/OSS, agent verification,
+and code-quality evidence) are indexed in `references/README.md`; load only the
+modules relevant to the current task.
 
 ## When to Use
 
@@ -667,7 +672,11 @@ for the current built-in registry (accessed 2026-09-28).
 11. **Run layered verification on the final tree.** Run focused tests first,
     then the project's full tests, lint, typecheck, production build,
     dependency and security checks, and complete browser matrix. Use
-    `git diff --check`. For browser verification, start from a fresh context
+    `git diff --check`. When recording secret exposure, unused code/dependencies,
+    meaningful duplication, vulnerability checks, and hook/CI enforcement, use
+    the tool-agnostic template in `references/code-quality-evidence.md`
+    (inspect existing scripts and CI first; do not install or run scanners
+    without scope approval). For browser verification, start from a fresh context
     and direct navigation; capture console errors, page errors, failed network
     requests, focus behavior, reduced-motion behavior, 320-pixel overflow,
     form consent behavior, protected-route failure behavior, metadata, schemas,

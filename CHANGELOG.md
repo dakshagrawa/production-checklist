@@ -8,6 +8,12 @@ not mean those files remain in this repository.
 
 ## Unreleased
 
+- Update `production-web-checklist` to 0.4.5 with a tool-agnostic code-quality
+  coverage and enforcement record template in
+  `references/code-quality-evidence.md` (status vocabulary, synthetic example
+  table, hook/CI enforcement distinction, and triage-candidate framing) and
+  link `references/README.md` from `SKILL.md`. Add offline regression tests.
+
 - Update `production-web-checklist` to 0.4.4 with conditional cross-tenant
   authorization checks in Step 8 and Verification (two-tenant positive/negative
   matrix for direct IDs and list responses, permitted sharing/admin exceptions,

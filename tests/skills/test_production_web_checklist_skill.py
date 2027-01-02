@@ -27,7 +27,7 @@ def test_frontmatter_has_repository_contract():
     description = frontmatter["description"]
     assert description.endswith(".")
     assert len(description) <= 60
-    assert frontmatter["version"] == "0.4.4"
+    assert frontmatter["version"] == "0.4.5"
     assert frontmatter["author"].startswith("Daksh Agrawal")
     assert frontmatter["license"] == "MIT"
     assert frontmatter["platforms"] == ["linux", "macos", "windows"]
@@ -404,3 +404,35 @@ def test_conditional_cross_tenant_authorization_checks():
     assert "without requiring any specific database, row-level-security feature, or cloud provider" in step8
     assert "do not claim certification or exhaustive coverage from a sample" in step8
     assert "https://cheatsheetseries.owasp.org/cheatsheets/Multi_Tenant_Security_Cheat_Sheet.html" in step8
+
+
+def test_code_quality_evidence_record_and_references_index():
+    skill = read_skill()[0]
+    assert "`references/README.md`" in skill
+    assert "`references/code-quality-evidence.md`" in skill
+
+    index_path = SKILL.parent / "references" / "README.md"
+    index = index_path.read_text(encoding="utf-8")
+    ref_files = sorted(
+        p.name for p in (SKILL.parent / "references").glob("*.md") if p.name != "README.md"
+    )
+    for name in ref_files:
+        assert f"({name})" in index, f"{name} missing from references/README.md"
+
+    cq_path = SKILL.parent / "references" / "code-quality-evidence.md"
+    cq = cq_path.read_text(encoding="utf-8")
+    cq_lower = " ".join(cq.split()).lower()
+    for tool in ["gitleaks", "knip", "jscpd", "osv-scanner", "lefthook"]:
+        assert tool not in cq_lower, f"tool-agnostic template must not prescribe {tool}"
+    for phrase in [
+        "`passed`",
+        "`not run`",
+        "`unavailable on PATH`",
+        "`not applicable`",
+        "triage candidate",
+        "Hooks orchestrate checks; they do not replace them",
+        "Example Evidence Record",
+        "do not infer whether it is installed globally",
+    ]:
+        assert phrase.lower() in cq_lower, f"missing phrase in code-quality-evidence.md: {phrase}"
+    assert not re.search(r"—|t_[0-9a-f]{8}|/home/|/Users/|discord\.com/channels/", cq)
