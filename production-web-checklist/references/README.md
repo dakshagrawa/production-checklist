@@ -27,6 +27,8 @@ This directory holds focused domain checklists extending `production-web-checkli
 | [traffic-proof-alignment.md](traffic-proof-alignment.md) | `#35` | Optional traffic-message to landing promise and verified-proof alignment review |
 | [billing-ux-matrix.md](billing-ux-matrix.md) | `#36` | Conditional billing UX cases for charges, payment failures, invoices, proration, and cancellation |
 | [human-review-readiness.md](human-review-readiness.md) | `#37`, `#38` | Opt-in AI-assisted change handoff checkpoint kept separate from optional reviewer onboarding exercises |
+| [coverage-led-security-review.md](coverage-led-security-review.md) | `#31` | Optional coverage-led security review method with independent falsification and isolation gates |
+| [component-qa-specimen.md](component-qa-specimen.md) | `#32` | Optional evidence-labeled measured component QA specimen distinguishing measured, computed, token, and estimated values |
 
 ## Planned Scope Tags
 
