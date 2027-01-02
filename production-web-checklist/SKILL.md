@@ -1,7 +1,7 @@
 ---
 name: production-web-checklist
 description: "Audit web design, SEO, accessibility, and security."
-version: 0.4.6
+version: 0.4.7
 author: Daksh Agrawal (@dakshagrawa)
 license: MIT
 platforms: [linux, macos, windows]
@@ -625,6 +625,19 @@ for the current built-in registry (accessed 2026-09-28).
      input-focus zoom on mobile, use readable input font sizing instead of
      disabling or restricting user zoom (never add `user-scalable=no` or a
      restrictive `maximum-scale` cap).
+   - Only when a dashboard uses translucent surfaces (do not require or
+     endorse glassmorphism): evaluate the rendered composite contrast across
+     representative light, dark, patterned, and changing backdrops. Distinguish
+     text contrast under [SC 1.4.3 Contrast (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html)
+     (4.5:1 normal text, 3:1 large text; inactive, incidental, and logotype
+     exceptions apply), meaningful control and state indicator contrast under
+     [SC 1.4.11 Non-text Contrast](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html)
+     (3:1 against adjacent colors; inactive and unmodified user-agent control
+     exceptions apply), and keyboard focus visibility under
+     [SC 2.4.7 Focus Visible](https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html).
+     Verify a legible, usable fallback when backdrop blur is unsupported or
+     unavailable, and prefer an opaque surface when reliable contrast cannot be
+     maintained across backdrops.
    - Verify no horizontal overflow, clipped content, or covered focus target at
      320 CSS pixels and at supported tablet and desktop widths.
 
@@ -891,6 +904,10 @@ source, test, build, or browser evidence:
       exception, distinct from the preferred 44 by 44 CSS-pixel target), 200%
       text resize (SC 1.4.4, noting captions/images-of-text exceptions), and
       user-initiated zoom preservation pass.
+- [ ] Only where dashboards use translucent surfaces, rendered composite
+      contrast (SC 1.4.3 text, SC 1.4.11 non-text controls/states), focus
+      visibility (SC 2.4.7), and no-blur fallback pass across relevant
+      backdrops (opaque surface preferred when contrast is unreliable).
 - [ ] Images, fonts, bundles, caching, lazy loading, source maps, favicons,
       custom domain, 404, links, redirects, and runtime errors were checked as
       applicable.

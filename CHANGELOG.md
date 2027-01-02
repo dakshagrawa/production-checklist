@@ -8,6 +8,12 @@ not mean those files remain in this repository.
 
 ## Unreleased
 
+- Update `production-web-checklist` to 0.4.7 with conditional accessibility
+  checks for translucent dashboard surfaces in Step 9 and Verification
+  (rendered composite contrast across varied backdrops, SC 1.4.3/1.4.11/2.4.7
+  W3C links and exceptions, no-blur fallback, and opaque-surface preference
+  without endorsing glassmorphism).
+
 - Update `production-web-checklist` to 0.4.6 with
   `references/form-states-matrix.md` covering form/navigation resilience cases
   (repeat actions, retries, conditional content preservation excluding secrets,
