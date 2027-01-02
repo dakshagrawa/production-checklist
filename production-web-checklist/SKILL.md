@@ -1,7 +1,7 @@
 ---
 name: production-web-checklist
 description: "Audit web design, SEO, accessibility, and security."
-version: 0.4.3
+version: 0.4.4
 author: Daksh Agrawal (@dakshagrawa)
 license: MIT
 platforms: [linux, macos, windows]
@@ -553,6 +553,22 @@ for the current built-in registry (accessed 2026-09-28).
      test. Supabase sign-out revokes affected refresh credentials, but existing
      access JWTs remain valid until expiry unless additional server checks
      enforce the required guarantee.
+   - Only when the application actually has tenant-scoped data or operations
+     (do not prescribe multi-tenancy for single-tenant apps): identify
+     tenant-scoped resources and any legitimate cross-tenant sharing or
+     administrative access. Authorize the authenticated principal against the
+     selected tenant and requested resource or action server-side; never trust a
+     client-supplied tenant ID as proof of membership. Using at least two
+     isolated test tenants, exercise representative read and write paths for
+     both direct resource identifiers and list responses: verify unauthorized
+     cross-tenant access is denied with no data leakage, while authorized
+     same-tenant and explicitly permitted sharing or administrative paths work.
+     Apply representative data-layer, cache, or storage checks where those
+     layers are part of the architecture (without requiring any specific
+     database, row-level-security feature, or cloud provider). Record test
+     scope, actual evidence, and untested boundaries; do not claim
+     certification or exhaustive coverage from a sample. See the
+     [OWASP Multi-Tenant Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Multi_Tenant_Security_Cheat_Sheet.html).
    - Load `references/security-auth-checks.md` for source attribution, test
      details, and provider caveats when reviewing these boundaries. The five
      checks are baseline prompts, not a complete audit or proof of compromise.
@@ -846,6 +862,10 @@ source, test, build, or browser evidence:
       and residual token lifetime, and account-enumeration behavior have direct
       evidence. Supabase exposed-schema grants and RLS policies are tested only
       when that provider is actually used.
+- [ ] Only for multi-tenant applications, server-side tenant authorization and a
+      two-tenant positive/negative matrix (direct IDs, list responses, and
+      permitted sharing/admin paths) have recorded scope, evidence, and
+      untested boundaries.
 - [ ] Pre-launch security checks cover client-delivered secrets, authentication
       and admin routes, server-side permissions, input sanitization, XSS and SQL
       injection, rate limits, CORS, HTTPS, security headers, cookies, debug
