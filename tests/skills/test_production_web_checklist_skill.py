@@ -27,7 +27,7 @@ def test_frontmatter_has_repository_contract():
     description = frontmatter["description"]
     assert description.endswith(".")
     assert len(description) <= 60
-    assert frontmatter["version"] == "0.4.2"
+    assert frontmatter["version"] == "0.4.3"
     assert frontmatter["author"].startswith("Daksh Agrawal")
     assert frontmatter["license"] == "MIT"
     assert frontmatter["platforms"] == ["linux", "macos", "windows"]
@@ -372,3 +372,19 @@ def test_anti_slop_guidance_is_consistent_and_contextual():
     assert "correlated anti-slop signals, not universal bans or proof of AI authorship" in step3
     assert "documented brand-specific rationale for any individual pattern" in step3
     assert "A common font or icon library alone does not establish authorship or quality" in step3
+
+
+def test_wcag_22_target_resize_and_zoom_checks():
+    _, _, body = read_skill()
+    step9 = " ".join(
+        body[body.index("9. **Verify WCAG 2.1 AA") : body.index("10. **Check performance")].split()
+    )
+    assert "https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum" in step9
+    assert "https://www.w3.org/WAI/WCAG22/Understanding/resize-text" in step9
+    assert "24 by 24 CSS pixels" in step9
+    assert "44 by 44 CSS-pixel" in step9
+    assert "not the universal WCAG AA minimum" in step9
+    assert "200%" in step9
+    assert "captions and images-of-text exceptions" in step9
+    assert "Preserve user-initiated zoom" in step9
+    assert "never add `user-scalable=no`" in step9
