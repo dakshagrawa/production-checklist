@@ -1,7 +1,7 @@
 ---
 name: production-web-checklist
 description: "Audit web design, SEO, accessibility, and security."
-version: 0.4.1
+version: 0.4.2
 author: Daksh Agrawal (@dakshagrawa)
 license: MIT
 platforms: [linux, macos, windows]
@@ -224,16 +224,34 @@ for the current built-in registry (accessed 2026-09-28).
    one direction and explain the decision. For a focused audit or bug fix, skip
    the three-direction exercise and state why the existing direction remains.
 
-   Do not use the following patterns. The only listed exception is a bento box
-   layout when it explicitly fits the brand and serves the content:
+   Do not use the following patterns where they fabricate proof, obscure legal
+   disclosures, or ship unfinished templates (non-negotiable constraints;
+   fabricated proof always fails):
+
+   - Fake customer counters, fake metrics, fake reviews, fake urgency, or stock
+     imagery that implies an untrue person, team, customer, or result,
+     including glossy AI stock photos.
+   - Missing real product demos, Terms of Service, or Privacy Policy pages
+     where the product and its jurisdiction make them applicable. Show a
+     truthful working demo or clearly label simulation; provide legal pages
+     based on actual practices and flag missing facts for qualified review.
+   - "Made with AI" tags, default framework titles such as Vite, React, or
+     Next.js, default placeholder content, or template text in the product.
+
+   Treat the following aesthetic and copy patterns as correlated anti-slop
+   signals, not universal bans or proof of AI authorship. Avoid them by default,
+   reject unexamined combinations, and require a documented brand-specific
+   rationale for any individual pattern (such as a bento box layout, pill
+   control, or common font) that fits the brand, content, readability, and task:
 
    - Purple gradients, blue-purple gradients, aurora backgrounds, glassmorphism
      cards, floating analytics dashboards, random glowing blobs, generic
      abstract 3D shapes, or overused SaaS illustrations.
    - Pill-shaped buttons, Framer-style startup hero sections, generic
      feature-card grids, unjustified bento box layouts, generic icon clouds,
-     cursor animations, over-the-top scroll animations, or repetitive card
-     stacks.
+     cursor animations, over-the-top scroll animations, unearned scroll motion,
+     terminal-window filler, excessive rounded corners, identical spacing
+     everywhere, text-only logos, or repetitive card stacks.
    - Raw emojis as UI icons. Use a consistent SVG icon library such as Lucide,
      Heroicons, or Font Awesome when icons are needed. Do not default to Lucide
      just because it is bundled; when a design brief rejects familiar icon
@@ -242,36 +260,19 @@ for the current built-in registry (accessed 2026-09-28).
      and-black themes, neon colors, or basic pastel palettes. Prefer color roles
      and restrained accents justified by the brand rather than applying a
      blanket aesthetic preset. Do not default to Inter, Geist, or Space Grotesk;
-     select type for readability and the specific identity.
+     select type for readability and the specific identity. A common font or
+     icon library alone does not establish authorship or quality.
    - Drop shadows on every component, decorative colored stripes, liquid-glass
      effects, radial orbs, dot grids, sparkle icons, and animated arrows. Use
      depth and motion only to communicate hierarchy or interaction. Do not add
      hover animations everywhere; respect reduced-motion settings.
-   - Checkmark bullets, the generic copy formula “It's not X, it's Y,” default
+   - Checkmark bullets, the generic copy formula "It's not X, it's Y," default
      three-card feature rows, or three pricing tiers. Use actual product-led
      content and supplied pricing; do not fabricate a three-tier offer.
-   - Missing real product demos, Terms of Service, or Privacy Policy pages
-     where the product and its jurisdiction make them applicable. Show a
-     truthful working demo or clearly label simulation; provide legal pages
-     based on actual practices and flag missing facts for qualified review.
-   - Fake customer counters, fake metrics, fake reviews, fake urgency, or stock
-     imagery that implies an untrue person, team, customer, or result,
-     including glossy AI stock photos.
-   - "Made with AI" tags, default framework titles such as Vite, React, or
-     Next.js, default placeholder content, or template text in the product.
 
    Ban generic template copy and decorative patterns that do not support the
    brand or content. Do not treat a visual trend as a requirement. Use a trend
    only when it serves the verified audience, message, and conversion goal.
-
-   Treat these as correlated anti-slop signals, not universal bans: purple or
-   rainbow gradients, pill-shaped controls, generic three-card rows, bento
-   grids without a content reason, emoji or sparkle icons, decorative cursor
-   effects, terminal-window filler, fake testimonials or counters, vague hero
-   copy, AI stock imagery or copy, text-only logos, em dashes, excessive
-   rounded corners, unearned scroll motion, and identical spacing everywhere.
-   A single pattern can be appropriate. Reject the unexamined combination and
-   require a brand-specific reason for each one that remains.
 
    For a polished marketing or product surface, foreground the actual product
    and its value. Prefer a deliberate neutral foundation, readable

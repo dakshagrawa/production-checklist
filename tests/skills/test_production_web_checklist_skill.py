@@ -27,7 +27,7 @@ def test_frontmatter_has_repository_contract():
     description = frontmatter["description"]
     assert description.endswith(".")
     assert len(description) <= 60
-    assert frontmatter["version"] == "0.4.1"
+    assert frontmatter["version"] == "0.4.2"
     assert frontmatter["author"].startswith("Daksh Agrawal")
     assert frontmatter["license"] == "MIT"
     assert frontmatter["platforms"] == ["linux", "macos", "windows"]
@@ -360,3 +360,15 @@ def test_package_readme_documents_contributions_and_distribution():
         resolved = (readme_path.parent / target).resolve()
         assert resolved.is_relative_to(ROOT.resolve())
         assert resolved.is_file(), target
+
+
+def test_anti_slop_guidance_is_consistent_and_contextual():
+    _, _, body = read_skill()
+    step3 = " ".join(
+        body[body.index("3. **Set the anti-slop design") : body.index("4. **Implement without behavior drift")].split()
+    )
+    assert "The only listed exception is a bento box layout" not in step3
+    assert "non-negotiable constraints; fabricated proof always fails" in step3
+    assert "correlated anti-slop signals, not universal bans or proof of AI authorship" in step3
+    assert "documented brand-specific rationale for any individual pattern" in step3
+    assert "A common font or icon library alone does not establish authorship or quality" in step3
