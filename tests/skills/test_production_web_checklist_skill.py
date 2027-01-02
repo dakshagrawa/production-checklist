@@ -521,3 +521,33 @@ def test_behavior_preservation_inventory_contract():
     ]:
         assert phrase in text, f"missing phrase in behavior-preservation-inventory.md: {phrase}"
     assert not re.search(r"—|t_[0-9a-f]{8}|/home/|/Users/|discord\.com/channels/", text)
+
+
+def test_traffic_and_billing_references_contract():
+    refs_readme = (SKILL.parent / "references" / "README.md").read_text(encoding="utf-8")
+    traffic = (SKILL.parent / "references" / "traffic-proof-alignment.md").read_text(encoding="utf-8")
+    billing = (SKILL.parent / "references" / "billing-ux-matrix.md").read_text(encoding="utf-8")
+    assert "(traffic-proof-alignment.md)" in refs_readme
+    assert "(billing-ux-matrix.md)" in refs_readme
+    for phrase in [
+        "`supported`",
+        "`unsupported`",
+        "`mismatched`",
+        "456d9e0d3e2d84c748bb143c6ca3d90c45e16213",
+        "https://github.com/elayadesign/ai-design-skills",
+        "no conversion-effectiveness study",
+    ]:
+        assert phrase in traffic, f"missing phrase in traffic-proof-alignment.md: {phrase}"
+    for phrase in [
+        "Upcoming charge",
+        "Expiring or failed payment method",
+        "Invoice history & download",
+        "Plan change & proration confirmation",
+        "Cancellation",
+        "never raw PAN/CVV",
+        "Keyboard",
+        "not independent user research or legal compliance guidance",
+    ]:
+        assert phrase in billing, f"missing phrase in billing-ux-matrix.md: {phrase}"
+    for content in (traffic, billing):
+        assert not re.search(r"—|t_[0-9a-f]{8}|/home/|/Users/|discord\.com/channels/", content)
