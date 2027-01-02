@@ -23,6 +23,7 @@ This directory holds focused domain checklists extending `production-web-checkli
 | [code-quality-evidence.md](code-quality-evidence.md) | `#30` | Tool-agnostic code-quality coverage, status vocabulary, and hook/CI enforcement record |
 | [form-states-matrix.md](form-states-matrix.md) | `#27`, `#28` | Form/navigation resilience matrix and content-state spacing survival checks |
 | [a11y-interaction-examples.md](a11y-interaction-examples.md) | `#26`, `#33` | Loading/numeric-transition reduced-motion cases and hierarchical navigation/disclosure checks |
+| [behavior-preservation-inventory.md](behavior-preservation-inventory.md) | `#34` | Multi-width before/after redesign QA inventory separating visual diffs from functional evidence |
 
 ## Planned Scope Tags
 

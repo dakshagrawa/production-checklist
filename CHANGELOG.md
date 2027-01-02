@@ -8,6 +8,12 @@ not mean those files remain in this repository.
 
 ## Unreleased
 
+- Update `production-web-checklist` to 0.4.9 with
+  `references/behavior-preservation-inventory.md`, an optional multi-width
+  before-and-after redesign QA template separating screenshot comparison from
+  functional evidence and distinguishing `unchanged`, `intentional change`,
+  `lost behavior`, and `unknown / unrun` states.
+
 - Update `production-web-checklist` to 0.4.8 with
   `references/a11y-interaction-examples.md` covering loading and
   numeric-transition cases (normal motion, initial reduced motion, live

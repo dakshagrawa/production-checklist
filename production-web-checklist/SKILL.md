@@ -1,7 +1,7 @@
 ---
 name: production-web-checklist
 description: "Audit web design, SEO, accessibility, and security."
-version: 0.4.8
+version: 0.4.9
 author: Daksh Agrawal (@dakshagrawa)
 license: MIT
 platforms: [linux, macos, windows]
@@ -700,6 +700,10 @@ for the current built-in registry (accessed 2026-09-28).
     requests, focus behavior, reduced-motion behavior, 320-pixel overflow,
     form consent behavior, protected-route failure behavior, metadata, schemas,
     and crawl files. Test the built artifact, not stale development output.
+    For redesigns or broad refactors, record matching route/viewport/state
+    checks before and after changes using
+    `references/behavior-preservation-inventory.md` (keep visual screenshot
+    comparison separate from functional evidence).
 
     Re-run the exact browser repro after every fix. Classify failures as
     introduced, pre-existing, unavailable, or fixed. Do not call a gate green

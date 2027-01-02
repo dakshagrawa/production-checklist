@@ -27,7 +27,7 @@ def test_frontmatter_has_repository_contract():
     description = frontmatter["description"]
     assert description.endswith(".")
     assert len(description) <= 60
-    assert frontmatter["version"] == "0.4.8"
+    assert frontmatter["version"] == "0.4.9"
     assert frontmatter["author"].startswith("Daksh Agrawal")
     assert frontmatter["license"] == "MIT"
     assert frontmatter["platforms"] == ["linux", "macos", "windows"]
@@ -499,4 +499,25 @@ def test_a11y_interaction_examples_contract():
         "untested",
     ]:
         assert phrase in text, f"missing phrase in a11y-interaction-examples.md: {phrase}"
+    assert not re.search(r"—|t_[0-9a-f]{8}|/home/|/Users/|discord\.com/channels/", text)
+
+
+def test_behavior_preservation_inventory_contract():
+    skill = read_skill()[0]
+    assert "`references/behavior-preservation-inventory.md`" in skill
+    path = SKILL.parent / "references" / "behavior-preservation-inventory.md"
+    text = " ".join(path.read_text(encoding="utf-8").split())
+    for phrase in [
+        "matching `ID`, route, viewport, and state identifiers",
+        "screenshot comparison notes separately from functional outcomes",
+        "`unchanged`",
+        "`intentional change`",
+        "`lost behavior`",
+        "`unknown / unrun`",
+        "`HOME-1280-NAV`",
+        "`CONTACT-390-SUBMIT`",
+        "Visual parity does not prove accessibility, security",
+        "requires no framework-specific dependency",
+    ]:
+        assert phrase in text, f"missing phrase in behavior-preservation-inventory.md: {phrase}"
     assert not re.search(r"—|t_[0-9a-f]{8}|/home/|/Users/|discord\.com/channels/", text)
