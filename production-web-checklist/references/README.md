@@ -1,0 +1,26 @@
+# Production Checklist Reference Modules
+
+This directory holds focused domain checklists extending `production-web-checklist/SKILL.md` without bloating the core orchestrator.
+
+## Slug and Repository Decision (`PWC-SCOPE-RENAME`)
+
+- **Repository:** Keep `dakshagrawa/production-checklist` (GitHub already redirects `dakshagrawa/agent-skills` here) so existing links, installs, and metadata stay unbroken.
+- **Skill slug:** Keep `production-web-checklist/` intact to preserve compatibility with `README.md` catalog checks and existing consumer installs.
+- **Modularization:** Add domain-specific guidance as standalone files under `references/` and keep `SKILL.md` focused on orchestration, anti-slop guardrails, and verification contracts.
+
+## Module Index
+
+| Module | Issue | Scope |
+| :--- | :--- | :--- |
+| [ai-assisted-delivery-evidence.md](ai-assisted-delivery-evidence.md) | Existing | Provenance notes for AI-assisted delivery guidance |
+| [security-auth-checks.md](security-auth-checks.md) | Existing | Recovered login audit checks and Supabase qualifications |
+| [ui-craft.md](ui-craft.md) | `#41` | Form geometry, empty/error states, avatars, radii/shadows/leading, IA, UX laws, visual pre-ship tests |
+| [mobile-native.md](mobile-native.md) | `#42` | Responsive CSS primitives, interruption survival, network chaos, checkout/billing/onboarding/mobile-native flows |
+| [security-auth.md](security-auth.md) | `#43` | Password-reset host-header hardening, session-derived identity, RLS/IDOR/deletion, zero-trust, deployed headers |
+| [backend-devops.md](backend-devops.md) | `#44` | DB/API query performance, indexing, caching, scale-appropriate DevOps and observability readiness |
+| [launch-handover-oss.md](launch-handover-oss.md) | `#45` | SaaS domain/email separation, OG/JSON-LD, legal/MoR reminders, conditional client handover and OSS launch checklists |
+| [agent-verification.md](agent-verification.md) | `#46` | Outcome-first framing, explicit acceptance criteria, real-app verification, 3-failure cap, anti-bloat, skill hygiene |
+
+## Planned Scope Tags
+
+Core frontmatter tags remain stable for backwards compatibility (`web`, `design`, `accessibility`, `seo`, `security`, `performance`). Reference modules additionally cover `mobile`, `backend`, `devops`, and `verification` workflows.
