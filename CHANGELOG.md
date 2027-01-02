@@ -8,6 +8,12 @@ not mean those files remain in this repository.
 
 ## Unreleased
 
+- Update `production-web-checklist` to 0.4.2 to resolve contradictory blanket
+  bans vs contextual anti-slop guidance in Step 3: separate non-negotiable
+  truthfulness, legal, and template-completeness constraints from correlated
+  aesthetic signals that pass with a documented brand-specific rationale. Add
+  offline regression coverage.
+
 - Add a package-local `production-web-checklist/README.md` explaining
   source-linked contributions, provider qualifications, offline checks,
   review and separate distribution/adoption consent; test its links and
