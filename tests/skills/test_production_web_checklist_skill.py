@@ -27,7 +27,7 @@ def test_frontmatter_has_repository_contract():
     description = frontmatter["description"]
     assert description.endswith(".")
     assert len(description) <= 60
-    assert frontmatter["version"] == "0.4.6"
+    assert frontmatter["version"] == "0.4.7"
     assert frontmatter["author"].startswith("Daksh Agrawal")
     assert frontmatter["license"] == "MIT"
     assert frontmatter["platforms"] == ["linux", "macos", "windows"]
@@ -459,3 +459,20 @@ def test_form_states_matrix_contract():
     ]:
         assert phrase in fs_text, f"missing phrase in form-states-matrix.md: {phrase}"
     assert not re.search(r"—|t_[0-9a-f]{8}|/home/|/Users/|discord\.com/channels/", fs_text)
+
+
+def test_translucent_dashboard_surface_checks():
+    _, _, body = read_skill()
+    step9 = " ".join(
+        body[body.index("9. **Verify WCAG 2.1 AA") : body.index("10. **Check performance")].split()
+    )
+    for phrase in [
+        "Only when a dashboard uses translucent surfaces (do not require or endorse glassmorphism)",
+        "representative light, dark, patterned, and changing backdrops",
+        "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html",
+        "https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html",
+        "https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html",
+        "backdrop blur is unsupported or unavailable",
+        "prefer an opaque surface when reliable contrast cannot be maintained",
+    ]:
+        assert phrase in step9, f"missing phrase in step 9: {phrase}"
