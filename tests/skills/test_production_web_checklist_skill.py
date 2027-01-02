@@ -571,3 +571,35 @@ def test_human_review_readiness_reference_contract():
     ]:
         assert phrase in doc, f"missing phrase in human-review-readiness.md: {phrase}"
     assert not re.search(r"—|t_[0-9a-f]{8}|/home/|/Users/|discord\.com/channels/", doc)
+
+
+def test_coverage_security_and_component_specimen_contract():
+    refs_readme = (SKILL.parent / "references" / "README.md").read_text(encoding="utf-8")
+    sec = (SKILL.parent / "references" / "coverage-led-security-review.md").read_text(encoding="utf-8")
+    spec = (SKILL.parent / "references" / "component-qa-specimen.md").read_text(encoding="utf-8")
+    assert "(coverage-led-security-review.md)" in refs_readme
+    assert "(component-qa-specimen.md)" in refs_readme
+    for phrase in [
+        "`confirmed`",
+        "`needs-validation`",
+        "`rejected`",
+        "Independent falsification",
+        "OS-enforced isolation",
+        "https://github.com/cloudflare/security-audit-skill",
+        "not** an executable auditing tool",
+    ]:
+        assert phrase in sec, f"missing phrase in coverage-led-security-review.md: {phrase}"
+    for phrase in [
+        "`measured`",
+        "`computed`",
+        "`intended-token`",
+        "`estimated`",
+        "getBoundingClientRect()",
+        "getComputedStyle(el).padding",
+        "Callout",
+        "https://www.threads.com/@janm_ux/post/DfP5QZ7gGDt",
+        "cannot be inferred from a single screenshot",
+    ]:
+        assert phrase in spec, f"missing phrase in component-qa-specimen.md: {phrase}"
+    for content in (sec, spec):
+        assert not re.search(r"—|t_[0-9a-f]{8}|/home/|/Users/|discord\.com/channels/", content)
