@@ -27,7 +27,7 @@ def test_frontmatter_has_repository_contract():
     description = frontmatter["description"]
     assert description.endswith(".")
     assert len(description) <= 60
-    assert frontmatter["version"] == "0.4.5"
+    assert frontmatter["version"] == "0.4.6"
     assert frontmatter["author"].startswith("Daksh Agrawal")
     assert frontmatter["license"] == "MIT"
     assert frontmatter["platforms"] == ["linux", "macos", "windows"]
@@ -436,3 +436,26 @@ def test_code_quality_evidence_record_and_references_index():
     ]:
         assert phrase.lower() in cq_lower, f"missing phrase in code-quality-evidence.md: {phrase}"
     assert not re.search(r"—|t_[0-9a-f]{8}|/home/|/Users/|discord\.com/channels/", cq)
+
+
+def test_form_states_matrix_contract():
+    skill = read_skill()[0]
+    assert "`references/form-states-matrix.md`" in skill
+    fs_path = SKILL.parent / "references" / "form-states-matrix.md"
+    fs_text = " ".join(fs_path.read_text(encoding="utf-8").split()).lower()
+    for phrase in [
+        "repeat action",
+        "slow response & retry",
+        "conditional content preservation",
+        "do **not** retain secrets",
+        "on-screen keyboard",
+        "browser back / forward",
+        "wrapped / long label",
+        "localized copy",
+        "narrow & zoomed viewports",
+        "illustrative creator examples, never normative standards",
+        "separately from visual spacing gaps",
+        "unrun",
+    ]:
+        assert phrase in fs_text, f"missing phrase in form-states-matrix.md: {phrase}"
+    assert not re.search(r"—|t_[0-9a-f]{8}|/home/|/Users/|discord\.com/channels/", fs_text)
