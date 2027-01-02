@@ -1,7 +1,7 @@
 ---
 name: production-web-checklist
 description: "Audit web design, SEO, accessibility, and security."
-version: 0.4.2
+version: 0.4.3
 author: Daksh Agrawal (@dakshagrawa)
 license: MIT
 platforms: [linux, macos, windows]
@@ -588,9 +588,21 @@ for the current built-in registry (accessed 2026-09-28).
    - Dialog semantics, focus return, asynchronous status announcements, link
      purpose, reduced-motion behavior, and forced-colors behavior where
      applicable.
-   - At least 44 by 44 CSS-pixel touch targets where space allows. Verify no
-     horizontal overflow, clipped content, or covered focus target at 320 CSS
-     pixels and at supported tablet and desktop widths.
+   - At least 44 by 44 CSS-pixel touch targets where space allows as a preferred
+     usability recommendation (not the universal WCAG AA minimum). For WCAG 2.2
+     AA [SC 2.5.8 Target Size (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum),
+     verify pointer targets meet at least 24 by 24 CSS pixels or satisfy an
+     applicable criterion exception (spacing, equivalent control, inline,
+     user-agent control, or essential).
+   - Resize text to 200% without loss of content or functionality per WCAG 2.2
+     AA [SC 1.4.4 Resize Text](https://www.w3.org/WAI/WCAG22/Understanding/resize-text),
+     noting the captions and images-of-text exceptions.
+   - Preserve user-initiated zoom. When addressing unwanted automatic
+     input-focus zoom on mobile, use readable input font sizing instead of
+     disabling or restricting user zoom (never add `user-scalable=no` or a
+     restrictive `maximum-scale` cap).
+   - Verify no horizontal overflow, clipped content, or covered focus target at
+     320 CSS pixels and at supported tablet and desktop widths.
 
    **Complete when:** representative public, form, authenticated, legal, and
    not-found routes are usable by keyboard and screen-reader semantics at
@@ -843,6 +855,10 @@ source, test, build, or browser evidence:
       tested; generated output is validated before publication or mutation.
 - [ ] WCAG 2.1 AA contrast, semantics, labels, keyboard flow, focus, alt text,
       dialogs, reduced motion, touch targets, and narrow-layout checks pass.
+- [ ] WCAG 2.2 AA SC 2.5.8 target size (24 by 24 CSS-pixel minimum or criterion
+      exception, distinct from the preferred 44 by 44 CSS-pixel target), 200%
+      text resize (SC 1.4.4, noting captions/images-of-text exceptions), and
+      user-initiated zoom preservation pass.
 - [ ] Images, fonts, bundles, caching, lazy loading, source maps, favicons,
       custom domain, 404, links, redirects, and runtime errors were checked as
       applicable.

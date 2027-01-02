@@ -8,6 +8,12 @@ not mean those files remain in this repository.
 
 ## Unreleased
 
+- Update `production-web-checklist` to 0.4.3 with WCAG 2.2 AA checks in Step 9:
+  SC 2.5.8 target size (24x24 CSS-pixel minimum or criterion exception,
+  distinct from the preferred 44x44 CSS-pixel target), SC 1.4.4 200% text resize
+  with captions and images-of-text exceptions, and user-initiated zoom
+  preservation. Link W3C Understanding pages and add offline regression tests.
+
 - Update `production-web-checklist` to 0.4.2 to resolve contradictory blanket
   bans vs contextual anti-slop guidance in Step 3: separate non-negotiable
   truthfulness, legal, and template-completeness constraints from correlated
