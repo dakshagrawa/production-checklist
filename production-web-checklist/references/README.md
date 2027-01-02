@@ -26,6 +26,7 @@ This directory holds focused domain checklists extending `production-web-checkli
 | [behavior-preservation-inventory.md](behavior-preservation-inventory.md) | `#34` | Multi-width before/after redesign QA inventory separating visual diffs from functional evidence |
 | [traffic-proof-alignment.md](traffic-proof-alignment.md) | `#35` | Optional traffic-message to landing promise and verified-proof alignment review |
 | [billing-ux-matrix.md](billing-ux-matrix.md) | `#36` | Conditional billing UX cases for charges, payment failures, invoices, proration, and cancellation |
+| [human-review-readiness.md](human-review-readiness.md) | `#37`, `#38` | Opt-in AI-assisted change handoff checkpoint kept separate from optional reviewer onboarding exercises |
 
 ## Planned Scope Tags
 

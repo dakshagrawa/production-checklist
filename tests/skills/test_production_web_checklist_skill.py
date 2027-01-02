@@ -551,3 +551,23 @@ def test_traffic_and_billing_references_contract():
         assert phrase in billing, f"missing phrase in billing-ux-matrix.md: {phrase}"
     for content in (traffic, billing):
         assert not re.search(r"—|t_[0-9a-f]{8}|/home/|/Users/|discord\.com/channels/", content)
+
+
+def test_human_review_readiness_reference_contract():
+    refs_readme = (SKILL.parent / "references" / "README.md").read_text(encoding="utf-8")
+    doc = (SKILL.parent / "references" / "human-review-readiness.md").read_text(encoding="utf-8")
+    assert "(human-review-readiness.md)" in refs_readme
+    for phrase in [
+        "Part 1: Opt-In AI-Assisted Change Handoff Checkpoint (`#37`)",
+        "Part 2: Optional Code-Grounded Reviewer Onboarding Exercises (`#38`)",
+        "explicitly separate",
+        "aligned",
+        "mismatch-resolved",
+        "opted-out",
+        "No VibeWise installation",
+        "not as a general tutoring package",
+        "never invented code",
+        "3e77573",
+    ]:
+        assert phrase in doc, f"missing phrase in human-review-readiness.md: {phrase}"
+    assert not re.search(r"—|t_[0-9a-f]{8}|/home/|/Users/|discord\.com/channels/", doc)
