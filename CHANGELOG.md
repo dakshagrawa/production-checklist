@@ -8,6 +8,13 @@ not mean those files remain in this repository.
 
 ## Unreleased
 
+- Update `production-web-checklist` to 0.4.8 with
+  `references/a11y-interaction-examples.md` covering loading and
+  numeric-transition cases (normal motion, initial reduced motion, live
+  preference change; W3C SC 2.2.2 vs SC 2.3.3 AAA caveats) and conditional
+  hierarchical navigation/disclosure-state examples without introducing a
+  universal depth limit or fixed 32px row rule.
+
 - Update `production-web-checklist` to 0.4.7 with conditional accessibility
   checks for translucent dashboard surfaces in Step 9 and Verification
   (rendered composite contrast across varied backdrops, SC 1.4.3/1.4.11/2.4.7

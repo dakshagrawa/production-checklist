@@ -1,7 +1,7 @@
 ---
 name: production-web-checklist
 description: "Audit web design, SEO, accessibility, and security."
-version: 0.4.7
+version: 0.4.8
 author: Daksh Agrawal (@dakshagrawa)
 license: MIT
 platforms: [linux, macos, windows]
@@ -611,7 +611,10 @@ for the current built-in registry (accessed 2026-09-28).
      not hide text-critical information only in images.
    - Dialog semantics, focus return, asynchronous status announcements, link
      purpose, reduced-motion behavior, and forced-colors behavior where
-     applicable.
+     applicable. For focused loading/numeric-transition cases (normal motion,
+     initial reduced motion, live preference change) and conditional
+     hierarchical navigation/disclosure examples, use
+     `references/a11y-interaction-examples.md`.
    - At least 44 by 44 CSS-pixel touch targets where space allows as a preferred
      usability recommendation (not the universal WCAG AA minimum). For WCAG 2.2
      AA [SC 2.5.8 Target Size (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum),

@@ -27,7 +27,7 @@ def test_frontmatter_has_repository_contract():
     description = frontmatter["description"]
     assert description.endswith(".")
     assert len(description) <= 60
-    assert frontmatter["version"] == "0.4.7"
+    assert frontmatter["version"] == "0.4.8"
     assert frontmatter["author"].startswith("Daksh Agrawal")
     assert frontmatter["license"] == "MIT"
     assert frontmatter["platforms"] == ["linux", "macos", "windows"]
@@ -476,3 +476,27 @@ def test_translucent_dashboard_surface_checks():
         "prefer an opaque surface when reliable contrast cannot be maintained",
     ]:
         assert phrase in step9, f"missing phrase in step 9: {phrase}"
+
+
+def test_a11y_interaction_examples_contract():
+    skill = read_skill()[0]
+    assert "`references/a11y-interaction-examples.md`" in skill
+    path = SKILL.parent / "references" / "a11y-interaction-examples.md"
+    text = " ".join(path.read_text(encoding="utf-8").split())
+    for phrase in [
+        "https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html",
+        "https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html",
+        "Level A",
+        "Level AAA",
+        "do not describe all animation as prohibited",
+        "Normal motion",
+        "Initial reduced motion",
+        "Live preference change",
+        "do not announce every animation frame",
+        "No universal two-level depth limit or fixed 32px row rule",
+        "aria-expanded",
+        "aria-current",
+        "untested",
+    ]:
+        assert phrase in text, f"missing phrase in a11y-interaction-examples.md: {phrase}"
+    assert not re.search(r"—|t_[0-9a-f]{8}|/home/|/Users/|discord\.com/channels/", text)
