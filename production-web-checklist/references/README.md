@@ -24,6 +24,8 @@ This directory holds focused domain checklists extending `production-web-checkli
 | [form-states-matrix.md](form-states-matrix.md) | `#27`, `#28` | Form/navigation resilience matrix and content-state spacing survival checks |
 | [a11y-interaction-examples.md](a11y-interaction-examples.md) | `#26`, `#33` | Loading/numeric-transition reduced-motion cases and hierarchical navigation/disclosure checks |
 | [behavior-preservation-inventory.md](behavior-preservation-inventory.md) | `#34` | Multi-width before/after redesign QA inventory separating visual diffs from functional evidence |
+| [traffic-proof-alignment.md](traffic-proof-alignment.md) | `#35` | Optional traffic-message to landing promise and verified-proof alignment review |
+| [billing-ux-matrix.md](billing-ux-matrix.md) | `#36` | Conditional billing UX cases for charges, payment failures, invoices, proration, and cancellation |
 
 ## Planned Scope Tags
 
