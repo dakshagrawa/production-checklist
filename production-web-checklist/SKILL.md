@@ -1,7 +1,7 @@
 ---
 name: production-web-checklist
 description: "Audit web design, SEO, accessibility, and security."
-version: 0.4.5
+version: 0.4.6
 author: Daksh Agrawal (@dakshagrawa)
 license: MIT
 platforms: [linux, macos, windows]
@@ -345,7 +345,10 @@ for the current built-in registry (accessed 2026-09-28).
    useful feedback or add artificial delays, and never show a skeleton that
    mismatches the final layout. Never leave a control apparently frozen.
    Exercise broken links, horizontal overflow, mobile navigation, and direct
-   404 behavior rather than relying on visual inspection.
+   404 behavior rather than relying on visual inspection. For form repeat
+   actions, retries, conditional content preservation, on-screen keyboards,
+   back/forward history, and spacing across long-label, localized, error, and
+   zoomed states, use `references/form-states-matrix.md`.
 
    For an AI-assisted app, define the user-visible contract before coding:
    input and output shape, model or integration boundaries, loading and timeout

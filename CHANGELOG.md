@@ -8,6 +8,13 @@ not mean those files remain in this repository.
 
 ## Unreleased
 
+- Update `production-web-checklist` to 0.4.6 with
+  `references/form-states-matrix.md` covering form/navigation resilience cases
+  (repeat actions, retries, conditional content preservation excluding secrets,
+  on-screen keyboards, theme readability, back/forward history) and form spacing
+  across default, wrapped/long-label, localized, error, and narrow/zoomed
+  states using project tokens with illustrative-only pixel examples.
+
 - Update `production-web-checklist` to 0.4.5 with a tool-agnostic code-quality
   coverage and enforcement record template in
   `references/code-quality-evidence.md` (status vocabulary, synthetic example
